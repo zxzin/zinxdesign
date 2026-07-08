@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZinxDesign"
+  short_description: "Liquid-glass pixel UI design discipline"
+  default_prompt: "Use $zinxdesign to design or polish this frontend with liquid-glass pixel style, anti-AI copy, and restrained motion."
