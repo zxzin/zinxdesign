@@ -16,14 +16,14 @@
 
 ### Zinx Color · 白底明彩
 
-《周六修理铺》活动海报。纯白留出阅读空间，橙色承托主图，电光蓝和柠檬黄分别标出时间和地点。
+《把声音带出去》是便携音箱概念。白底留给标题，橙红色衬出钴蓝色音箱，柠檬黄只用在随身提绳上。
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/showcase/zinx-color-mobile.webp">
-  <img src="assets/showcase/zinx-color.webp" alt="周六修理铺海报。白底上的修好、再用大标题，橙底蓝色台扇，以及蓝、黄圆角信息卡。" width="960">
+  <img src="assets/showcase/zinx-color.webp" alt="把声音带出去，白底大标题与橙色圆角主图，呈现钴蓝音箱和柠檬黄提绳。" width="1040">
 </picture>
 
-[Color 设计规范](references/zinx-style.md)　·　[海报 HTML 源码](assets/showcase/zinx-color.html)
+[Color 设计规范](references/zinx-style.md)　·　[设计样板源码](assets/showcase/zinx-color.html)
 
 下载仓库后，可在浏览器里打开 HTML 样板。上图取自仓库内样板的实际渲染。
 
