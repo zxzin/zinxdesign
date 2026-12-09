@@ -16,11 +16,14 @@
 
 ### Zinx Color · 白底明彩
 
-在白底上用饱和撞色和大圆角色块组织内容，靠字级、对齐和留白拉开层级。
+《周六修理铺》活动海报。纯白留出阅读空间，橙色承托主图，电光蓝和柠檬黄分别标出时间和地点。
 
-![Zinx Color 样例，白底画布上以蓝、橙、黄的圆角色面组织任务](assets/showcase/zinx-color.webp)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/showcase/zinx-color-mobile.webp">
+  <img src="assets/showcase/zinx-color.webp" alt="周六修理铺海报。白底上的修好、再用大标题，橙底蓝色台扇，以及蓝、黄圆角信息卡。" width="960">
+</picture>
 
-[Color 设计规范](references/zinx-style.md)　·　[HTML 样板源码](assets/color-workflow.html)
+[Color 设计规范](references/zinx-style.md)　·　[海报 HTML 源码](assets/showcase/zinx-color.html)
 
 下载仓库后，可在浏览器里打开 HTML 样板。上图取自仓库内样板的实际渲染。
 
