@@ -16,14 +16,14 @@
 
 ### Zinx Color · 白底明彩
 
-《把声音带出去》是便携音箱概念。白底留给标题，橙红色衬出钴蓝色音箱，柠檬黄只用在随身提绳上。
+《封面配色台》用三个平面色块组织一个操作。亮橙是预览，电光蓝是应用按钮，柠檬黄标出当前选择。
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/showcase/zinx-color-mobile.webp">
-  <img src="assets/showcase/zinx-color.webp" alt="把声音带出去，白底大标题与橙色圆角主图，呈现钴蓝音箱和柠檬黄提绳。" width="1040">
+  <img src="assets/showcase/zinx-color.webp" alt="封面配色台，白底大标题、亮橙圆角预览、电光蓝应用按钮和柠檬黄选中卡片。" width="1040">
 </picture>
 
-[Color 设计规范](references/zinx-style.md)　·　[设计样板源码](assets/showcase/zinx-color.html)
+[Color 设计规范](references/zinx-style.md)　·　[配色台 HTML 源码](assets/showcase/zinx-color.html)
 
 下载仓库后，可在浏览器里打开 HTML 样板。上图取自仓库内样板的实际渲染。
 

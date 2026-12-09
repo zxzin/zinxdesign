@@ -4,112 +4,274 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>把声音带出去｜Zinx Color</title>
+  <title>封面配色台｜Zinx Color</title>
   <style>
     :root {
       --paper: #fff;
-      --ink: #171729;
-      --blue: #2446f5;
-      --orange: #ff5d34;
+      --ink: #20162f;
+      --secondary: #5c5365;
+      --surface: #ff642e;
+      --action: #2446f5;
+      --selection: #f1f742;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      color: var(--ink);
       background: var(--paper);
-      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink);
+      font: 1rem/1.45 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    .showcase {
-      width: min(100%, 72rem);
+    .workbench {
+      max-inline-size: 70rem;
       margin-inline: auto;
-      padding: clamp(1.35rem, 5vw, 4rem);
+      padding: clamp(1.2rem, 5vw, 3.4rem);
+    }
+
+    .heading {
+      margin-block-end: clamp(1.25rem, 3vw, 2.3rem);
     }
 
     .wordmark {
-      margin: 0;
-      margin-block-end: clamp(1.3rem, 3.6vw, 3rem);
-      font-size: clamp(.95rem, 1.8vw, 1.35rem);
-      font-weight: 760;
-      line-height: 1.2;
+      margin: 0 0 .85rem;
+      font-size: clamp(.9rem, 1.7vw, 1.15rem);
+      font-weight: 740;
       letter-spacing: -.035em;
     }
 
-    .composition {
-      display: grid;
-      grid-template-columns: minmax(0, .81fr) minmax(0, 1.19fr);
-      align-items: center;
-      gap: clamp(1.2rem, 4vw, 3.55rem);
-    }
-
-    .title {
+    .heading h1 {
       margin: 0;
-      font-size: clamp(3.1rem, 8.85vw, 6.8rem);
+      font-size: clamp(2.65rem, 6.55vw, 5.1rem);
+      line-height: 1.04;
       font-weight: 900;
-      line-height: 1.005;
-      letter-spacing: -.085em;
+      letter-spacing: -.045em;
     }
 
-    .title span {
-      display: block;
-      color: var(--blue);
+    .heading p:last-child {
+      margin: .65rem 0 0;
+      color: var(--secondary);
+      font-size: clamp(.94rem, 1.85vw, 1.18rem);
     }
 
-    .subject {
-      margin: clamp(.95rem, 2.8vw, 1.85rem) 0 0;
-      color: #555568;
-      font-size: clamp(1rem, 2.1vw, 1.4rem);
-      font-weight: 550;
-      line-height: 1.45;
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr);
+      gap: clamp(1.05rem, 3.2vw, 2.3rem);
     }
 
-    .product {
+    .preview {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-inline-size: 0;
+      min-block-size: clamp(18rem, 37vw, 24rem);
       margin: 0;
-      overflow: hidden;
-      border-radius: clamp(1.65rem, 4.1vw, 3.25rem);
-      background: var(--orange);
-      aspect-ratio: 1.24;
+      padding: clamp(1.35rem, 3.4vw, 2.35rem);
+      border-radius: clamp(1.9rem, 4.3vw, 3.1rem);
+      background: var(--surface);
     }
 
-    .product img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 54% 52%;
+    .preview figcaption {
+      font-size: clamp(.95rem, 1.7vw, 1.16rem);
+      font-weight: 720;
     }
+
+    .specimen {
+      margin: -.1em 0 -.17em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(8rem, 24.2vw, 17rem);
+      font-weight: 700;
+      letter-spacing: -.06em;
+      line-height: .83;
+    }
+
+    .preview-code {
+      align-self: end;
+      font: 650 clamp(.88rem, 1.55vw, 1.05rem)/1.15 ui-monospace, monospace;
+      letter-spacing: -.035em;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      min-inline-size: 0;
+    }
+
+    .controls h2 {
+      margin: .07rem 0 clamp(.8rem, 1.9vw, 1.3rem);
+      font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+      font-weight: 820;
+      letter-spacing: -.055em;
+    }
+
+    button {
+      border: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: -5px;
+    }
+
+    .options { display: grid; gap: .25rem; }
+
+    .option {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: .55rem 1rem;
+      width: 100%;
+      padding: clamp(.85rem, 2vw, 1.3rem) clamp(1rem, 2.2vw, 1.45rem);
+      border-radius: clamp(1.15rem, 3vw, 1.85rem);
+      background: transparent;
+      text-align: start;
+    }
+
+    .option[aria-pressed="true"] { background: var(--selection); }
+    .option[aria-pressed="false"]:hover { background: #f6f4f8; }
+
+    .option-name {
+      font-size: clamp(1.1rem, 2.55vw, 1.55rem);
+      font-weight: 840;
+      letter-spacing: -.055em;
+    }
+
+    .option-state {
+      display: none;
+      align-self: center;
+      font-size: .86rem;
+      font-weight: 720;
+    }
+
+    .option[aria-pressed="true"] .option-state { display: block; }
+
+    .swatches {
+      display: flex;
+      grid-column: 1/-1;
+      gap: .34rem;
+    }
+
+    .swatches span {
+      display: block;
+      inline-size: clamp(1.05rem, 2.4vw, 1.56rem);
+      aspect-ratio: 1;
+      border-radius: .42rem;
+      background: var(--swatch);
+    }
+
+    .option[aria-pressed="true"] .swatches span:last-child {
+      box-shadow: inset 0 0 0 2px var(--ink);
+    }
+
+    .apply {
+      width: 100%;
+      min-block-size: clamp(2.95rem, 6.6vw, 4.45rem);
+      margin-block-start: clamp(.75rem, 1.8vw, 1.25rem);
+      padding: .7rem 1rem;
+      border-radius: clamp(1rem, 2.7vw, 1.45rem);
+      background: var(--action);
+      color: var(--paper);
+      font-weight: 820;
+      font-size: clamp(1rem, 2.2vw, 1.28rem);
+      letter-spacing: -.015em;
+    }
+
+    .apply:hover { filter: brightness(.93); }
+
+    .feedback {
+      margin: .58rem 0 0;
+      color: var(--secondary);
+      font-size: .88rem;
+    }
+
+    .feedback:empty { margin: 0; }
 
     @media (max-width: 42rem) {
-      .composition { grid-template-columns: 1fr; }
-      .title { font-size: clamp(3.05rem, 11.7vw, 5.1rem); }
-      .title span { display: inline-block; }
-      .subject { margin-block-start: .8rem; }
-      .product { aspect-ratio: 1.31; }
-    }
-
-    @media (max-width: 24rem) {
-      .title { font-size: clamp(2.5rem, 12.25vw, 4rem); }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .preview {
+        aspect-ratio: 1.32;
+        min-block-size: 0;
+      }
+      .specimen { font-size: clamp(7.4rem, 32vw, 12rem); }
+      .options { gap: .16rem; }
+      .option { padding-block: .7rem; }
     }
   </style>
 </head>
 <body>
-  <main class="showcase" aria-labelledby="cover-title">
-    <p class="wordmark" lang="en">Zinx Color</p>
-    <section class="composition">
-      <div>
-        <h1 class="title" id="cover-title">把声音<span>带出去</span></h1>
-        <p class="subject">便携音箱概念设计</p>
-      </div>
-      <!-- Original visual generated with built-in ImageGen.
-           Create a striking editorial industrial design photograph for the feature artwork of an independent design studio, no graphical page layout, no text. Single fictional premium portable speaker: compact confident monolithic softened rectangular body, anodized aluminum and enamel in vivid ultramarine/electric cobalt, finely perforated round-grille aluminum face with clearly visible authentic mesh texture, a tactile compact lemon-yellow woven loop at the upper right neatly integrated into the speaker. A single integrated round blue rotary control, no extra buttons or parts clutter. Photograph slightly above eye level in three quarter view with a precise sculptural silhouette and generous negative space. Bold seamless rich saturated red-orange (#FF5D34) matte paper studio backdrop and floor, an actual narrow directional shadow, crisply controlled highlight on the blue aluminum, true premium product photography. Shoulder-sized object, fully visible and centered, object fills 68% of width; preserve 12% crop margin. Saturated ultramarine, orange and one small lemon accent, no other hue. Consumer audio campaign art direction with strong scale, contemporary, adult and tactile. Landscape 3:2. No typography, no badge, no labels, no logo, no extra props, no people, no vector illustration, no toy appearance, no bloom, no gradient overlays, no frames. Fictional original hardware design.
-      -->
-      <figure class="product">
-        <img src="zinx-color-product.webp" alt="橙色布景中的钴蓝色便携音箱，带有一根柠檬黄提绳。">
+  <main class="workbench" aria-labelledby="title">
+    <header class="heading">
+      <p class="wordmark" lang="en">Zinx Color</p>
+      <h1 id="title">封面配色台</h1>
+      <p>选一组颜色，预览标题在主色上的表现。</p>
+    </header>
+
+    <div class="workspace">
+      <figure class="preview">
+        <figcaption>封面预览</figcaption>
+        <div class="specimen" aria-hidden="true">Aa</div>
+        <span class="preview-code" id="preview-code">#FF642E</span>
       </figure>
-    </section>
+
+      <section class="controls" aria-labelledby="palettes-title">
+        <div>
+          <h2 id="palettes-title">配色方案</h2>
+          <div class="options" role="group" aria-label="选择配色">
+            <button class="option" type="button" aria-pressed="true" data-name="明彩" data-surface="#FF642E" data-action="#2446F5" data-selection="#F1F742">
+              <span class="option-name">明彩</span><span class="option-state">已选</span>
+              <span class="swatches" aria-hidden="true">
+                <span style="--swatch:#ff642e"></span><span style="--swatch:#2446f5"></span><span style="--swatch:#f1f742"></span>
+              </span>
+            </button>
+            <button class="option" type="button" aria-pressed="false" data-name="莓果" data-surface="#FA619D" data-action="#5832C9" data-selection="#ADFA50">
+              <span class="option-name">莓果</span><span class="option-state">已选</span>
+              <span class="swatches" aria-hidden="true">
+                <span style="--swatch:#fa619d"></span><span style="--swatch:#5832c9"></span><span style="--swatch:#adfa50"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <button class="apply" id="apply" type="button">应用到封面</button>
+          <p class="feedback" id="feedback" role="status"></p>
+        </div>
+      </section>
+    </div>
   </main>
+
+  <script>
+    const options = [...document.querySelectorAll(".option")];
+    const feedback = document.querySelector("#feedback");
+    const previewCode = document.querySelector("#preview-code");
+    let selected = options.find(option => option.getAttribute("aria-pressed") === "true");
+
+    for (const option of options) {
+      option.addEventListener("click", () => {
+        selected.setAttribute("aria-pressed", "false");
+        option.setAttribute("aria-pressed", "true");
+        selected = option;
+        feedback.textContent = "";
+      });
+    }
+
+    document.querySelector("#apply").addEventListener("click", () => {
+      const { name, surface, action, selection } = selected.dataset;
+      const style = document.documentElement.style;
+      style.setProperty("--surface", surface);
+      style.setProperty("--action", action);
+      style.setProperty("--selection", selection);
+      previewCode.textContent = surface;
+      feedback.textContent = `已应用${name}配色`;
+    });
+  </script>
 </body>
 </html>
