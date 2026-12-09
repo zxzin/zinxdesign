@@ -1,8 +1,8 @@
 <h1><img src="assets/showcase/zinxdesign.webp" alt="ZinxDesign，界面、海报与演示的设计 Skill" width="1280"></h1>
 
-ZinxDesign 是给 Codex 和 Antigravity 用的设计 Skill。可用于网站、产品界面、标志、海报和演示文稿。
+ZinxDesign 是给 Codex 和 Antigravity 用的设计 Skill，适用于网站、产品界面、标志、海报和演示文稿。它覆盖从梳理内容、设计版式到检查成品的全过程，支持沿用现有品牌或模板，也可以选用预制风格。
 
-[安装与使用](#安装与使用)　·　[风格预览](#风格预览)　·　[完整设计规范](SKILL.md)
+[安装与使用](#安装与使用)　·　[通用设计规范](#通用设计规范)　·　[风格预览](#风格预览)　·　[完整设计规范](SKILL.md)
 
 ## 安装与使用
 
@@ -14,7 +14,7 @@ git clone https://github.com/zxzin/zinxdesign.git .agents/skills/zinxdesign
 
 在 **Codex** 输入 `$zinxdesign`，或在 **Antigravity** 输入 `/zinxdesign`，再描述你要做的设计。
 
-> 用 Zinx Color 做一个产品介绍页，突出主要功能。
+> 用 ZinxDesign 沿用现有品牌，优化产品首页的排版和手机上的阅读体验。
 
 <details>
 <summary>全局安装路径</summary>
@@ -25,6 +25,13 @@ git clone https://github.com/zxzin/zinxdesign.git .agents/skills/zinxdesign
 - **Antigravity** · `~/.gemini/config/skills/`。 [官方说明](https://antigravity.google/docs/skills/)
 
 </details>
+
+## 通用设计规范
+
+- **版式与阅读** · 先定内容重点和阅读顺序，再用字级、对齐和留白区分层级。卡片用于成组内容，线条和箭头留给有明确用途的场景。
+- **标志与图标** · 从产品特征出发设计标志，检查缩小后是否容易辨认。 [标志与图标规范](references/logo-product-icons.md)
+- **演示文稿** · 先定讲述顺序，用真实材料支撑结论，支持可编辑 PPTX。 [演示叙事](references/presentation-storytelling.md) · [PPTX 制作规范](references/pptx/production.md)
+- **交互与验收** · 用动效提示状态和过程，交付前按实际尺寸检查可读性、对比度、图片裁切和交互。 [动效规范](references/gsap-motion.md) · [页面检查清单](references/brand-page-qa.md)
 
 ## 风格预览
 
