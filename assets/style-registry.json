@@ -34,7 +34,7 @@
       "id": "zinx-color",
       "name": "Zinx Color",
       "chineseName": "白底明彩",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "aliases": [
         "白底明彩",
         "明彩",
@@ -47,7 +47,7 @@
       "palette": "assets/zinx-palettes.js",
       "colorMixes": "assets/zinx-color-mixes.js",
       "geometry": "assets/zinx-geometry.js",
-      "versionLineage": "2.0.0: use reference, preview, workflowPreview and palette for new flat work. materialPreview, geometry, colorMixes and legacyReference support expressly requested or pinned 1.x treatments.",
+      "versionLineage": "2.1.0: default to modern colors and select retro colors on explicit request. Use reference for color routing and preview and workflowPreview for layout and interaction. 2.0.0 established the white-ground flat-color baseline. materialPreview, geometry, colorMixes and legacyReference support expressly requested or pinned 1.x treatments.",
       "legacyMaterialAliases": [
         "明彩液态玻璃",
         "明彩圆角拼图"
