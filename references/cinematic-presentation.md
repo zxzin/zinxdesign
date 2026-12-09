@@ -1,17 +1,17 @@
 ---
 name: zinxdesign-cinematic-presentation
-description: Reusable guidance for premium interactive presentation pages with restrained particle fields, unlockable cards, keynote-style modals, and high-impact but non-generic motion.
-version: "1.0.0"
-updated: "2026-07-03"
+description: Reusable guidance for premium interactive presentation pages with unlockable cards, keynote-style modals, and high-impact but non-generic motion.
+version: "1.2.0"
+updated: "2026-11-19"
 ---
 
 # Cinematic Presentation Interfaces
 
-Use this reference when the user asks for a polished interactive demo, presentation prototype, map-based storytelling page, galaxy/particle background, mystery/unlock flow, or card modal that should feel premium rather than template-like.
+Use this reference when the user asks for a polished interactive demo, presentation prototype, map-based storytelling page, mystery/unlock flow, or card modal that should feel premium rather than template-like.
 
 ## Design Order
 
-1. Build the static composition first: one dominant idea per screen, one clear focal object, and no filler panels.
+1. Judge the still composition first in both Black and Color. Give one focal object enough scale and clear space, then align the supporting labels so the eye can follow their reading order.
 2. Convert source material into designed structure. Do not paste screenshots into the final interface unless the user explicitly asks for documentary evidence.
 3. Reduce text to keywords and presenter prompts. Put nuance in the speaker script, not in the visual card.
 4. Make every opened card feel like a standalone slide: strong title, short claim, large visualization, compact insight rail.
@@ -43,29 +43,12 @@ Rules:
 - Keywords should be short enough to scan while speaking.
 - Use bigger visual shapes instead of paragraphs.
 - Avoid cards inside cards unless the repeated item itself is the unit.
-- Use generous but controlled radii. Larger modal/cards can use 28-36px; small internal chips should stay tighter.
-- Do not add decorative diagonal scan lines, rotating frames, or sweeping borders unless screenshot QA proves they do not distract.
+- Give major cards and modals in both Black and Color generous exposed corners, scaled to the shape and viewport. Keep text clear of the curve and use tighter corners on small controls. Preserve a supplied template’s geometry.
+- Group headers, insight cards and footers with space and alignment. Reserve lines for map routes, data or interaction states with a visible purpose. On Black glass the optical rim follows the material’s edge. Omit ornamental hairlines, rotating frames and sweeping borders.
 
-## Galaxy / Fine Particle Field
+## Atmosphere Without Floating Backgrounds
 
-Use canvas or WebGL for the particle layer. Keep it behind content and treat it as atmosphere, not the message.
-
-Particle direction:
-
-- Points should be tiny and numerous, usually 1-2 CSS pixels perceived size.
-- Use low alpha and a restrained palette, normally tinted white plus one blue and one green accent.
-- Shape the field with orbital bands, masks, or depth rather than obvious blobs.
-- Motion should feel like slow drift, aggregation, or parallax; avoid fireworks, confetti, or bouncy movement.
-- Keep particle density strongest around the storytelling surface and fade near heavy text.
-
-Implementation notes:
-
-- Prefer WebGL/Three for large fields; use a 2D canvas fallback if WebGL fails.
-- Use seeded randomness/noise when possible so screenshots remain predictable.
-- Animate transforms/camera/scene rotation rather than DOM layout.
-- Pause or reduce animation for `prefers-reduced-motion`, hidden tabs, and page teardown.
-- Make the canvas non-interactive with `pointer-events: none`.
-- Verify with screenshots that the particle layer is visible, nonblank, and not competing with text.
+Build depth with the focal object, real imagery, map topology, state markers and negative space. Black can use its glass layers. Color defaults to flat surfaces and uses glass only when explicitly requested. Reserve Canvas/WebGL for an actual visualization or a user-controlled scene required by the story.
 
 ## Motion
 
@@ -88,13 +71,14 @@ Avoid:
 Before final handoff:
 
 - Capture the cover/map and at least one representative opened card.
+- At delivery size, check that the focal object leads the composition, exposed corners read clearly and each route can be followed without decorative lines competing for attention.
 - Check that major labels align with their visual targets.
 - Check text overflow at the intended presentation viewport.
 - Confirm no source screenshots, engineering notes, or duplicated placeholder rows remain in the final visual.
 - Run the local detector when useful:
 
 ```bash
-node <zinxdesign-skill-dir>/vendor/impeccable/scripts/detect.mjs --json <files>
+<zinxdesign-skill-dir>/vendor/impeccable/scripts/impeccable detect --json <files>
 ```
 
 The goal is a still frame that already feels designed, with motion adding rhythm and depth.

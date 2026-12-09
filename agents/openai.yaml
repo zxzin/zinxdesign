@@ -1,4 +1,4 @@
 interface:
   display_name: "ZinxDesign"
-  short_description: "Liquid-glass pixel UI design discipline"
-  default_prompt: "Use $zinxdesign to design or polish this frontend with liquid-glass pixel style, anti-AI copy, and restrained motion."
+  short_description: "Zinx identity, poster, product UI, and presentation design"
+  default_prompt: "Use $zinxdesign to derive identity concepts from the product before choosing a style, compose for clarity and visual balance, use spacious rounded surfaces and typographic separation in Zinx Black (default) or vivid flat Zinx Color, follow current feedback and approved brands or templates, and verify the result at its delivery size."

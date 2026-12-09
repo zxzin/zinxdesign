@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN" data-zinx-style="zinx-black">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zinx Black · 黑色液态玻璃</title>
+  <link rel="stylesheet" href="template.css">
+</head>
+<body>
+  <main class="preview" aria-label="黑色液态玻璃模板，两页样式示例">
+    <div class="sheet">
+      <article class="page cover-page" aria-label="封面样式">
+        <header class="page-header"><p class="template-name">样式模板</p><p class="wordmark">ZINX</p></header>
+        <h1 class="cover-title"><span>黑色</span><span>液态玻璃</span></h1>
+        <div class="glass-panel cover-panel" data-glass data-width="936" data-height="442">
+          <img class="cover-art" src="reference/cover-artwork.png" alt="亮面 AI 调味罐概念图，用作材质与画风参考">
+        </div>
+        <dl class="cover-meta"><dt>来源母版</dt><dd>1.9.3</dd></dl>
+        <footer class="page-footer"><span>黑色液态玻璃</span><span>01 / 02</span></footer>
+      </article>
+    </div>
+    <div class="sheet">
+      <article class="page element-page" aria-label="图解样式">
+        <header class="page-header"><p class="template-name">样式模板</p><p class="wordmark">ZINX</p></header>
+        <h2 class="element-title"><span class="element-number">01</span><span class="title-lines"><span>黑色玻璃</span><span>清晰正文</span></span></h2>
+        <div class="glass-panel" data-glass data-width="936" data-height="534">
+          <svg class="diagram" viewBox="0 0 936 534" role="img" aria-label="细线将边缘高光与实色文字对应到实际位置">
+            <path class="leader" d="M3 58 L332 116 L470 116"/>
+            <circle class="endpoint" cx="3" cy="58" r="7"/>
+            <text x="502" y="139">边缘高光</text>
+            <text class="type-sample" x="104" y="338">清晰</text>
+            <path class="leader" d="M244 360 L371 411 L470 411"/>
+            <circle class="endpoint" cx="244" cy="360" r="7"/>
+            <text class="descriptor" x="502" y="434">实色文字</text>
+          </svg>
+        </div>
+        <p class="body-copy"><span>边缘带一点高光，</span><span>正文保持<em>实色</em>。</span></p>
+        <footer class="page-footer"><span>材质与排版</span><span>02 / 02</span></footer>
+      </article>
+    </div>
+  </main>
+  <nav class="reference-links" aria-label="已确认的原始样式参考">
+    <a href="reference/cover.png">原版封面</a>
+    <a href="reference/editorial.png">创刊说明</a>
+    <a href="reference/element.png">元素页</a>
+    <a href="reference/overview.png">整组</a>
+    <a href="../../../references/templates/zinx-black-editorial.md">真实配图版式</a>
+  </nav>
+  <p class="render-error" hidden role="status"></p>
+  <script src="glass.js"></script>
+  <script>
+  // This preview stays self-contained and opens through file://. tokens.json is
+  // the authority; the numeric values below mirror the approved 1.9.3 baseline.
+  (function () {
+    'use strict';
+    const sheets = Array.from(document.querySelectorAll('.sheet'));
+    function resize() {
+      sheets.forEach(sheet => sheet.style.setProperty('--page-scale', sheet.clientWidth / 1080));
+    }
+    resize();
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(resize);
+      sheets.forEach(sheet => observer.observe(sheet));
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
+    }
+    try {
+      if (!window.BlackLiquidGlass) throw new Error('玻璃材质模块未载入，请保留 glass.js 与本页的相对位置。');
+      document.querySelectorAll('[data-glass]').forEach(panel => {
+        const canvas = window.BlackLiquidGlass.renderLiquidGlass({
+          width: Number(panel.dataset.width), height: Number(panel.dataset.height),
+          radius: 42, edgeWidth: 16, reflection: 1.55, refraction: 10,
+          tint: 0.045, exposure: 1,
+          createCanvas: (width, height) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = width; canvas.height = height;
+            return canvas;
+          }
+        });
+        canvas.setAttribute('aria-hidden', 'true');
+        panel.prepend(canvas);
+      });
+      document.documentElement.dataset.glassReady = 'true';
+    } catch (error) {
+      document.documentElement.dataset.glassReady = 'false';
+      const status = document.querySelector('.render-error');
+      status.hidden = false;
+      status.textContent = error.message;
+    }
+  }());
+  </script>
+</body>
+</html>

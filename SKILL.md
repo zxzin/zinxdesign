@@ -1,191 +1,191 @@
 ---
 name: zinxdesign
-description: "Use when designing, building, auditing, polishing, or animating frontend, app, dashboard, mobile, desktop, or presentation interfaces in ZinxDesign style. ZinxDesign means liquid-glass pixel-particle interface work: anti-AI taste first, macOS-like liquid-glass material, pixel HUD/interface grammar, restrained pixel-particle atmosphere, direct copy, subtle ZINX/ZX signature marks when appropriate, and purposeful GSAP/web motion. Covers landing pages, websites, product dashboards, native-app UI concepts, app shells, components, forms, onboarding, empty/loading/error states, typography, color, layout, responsive behavior, accessibility, UX copy, anti-patterns, micro-interactions, timelines, ScrollTrigger, and production readiness. Not for backend-only tasks."
+description: "Design, build, audit, polish, or animate logos, product/app icons, standalone posters (海报), brand and event key visuals (主视觉), web, app, dashboard, mobile, desktop, browser-presentation, and native editable PPT/PPTX work. Use for Zinx multi-style identity design, Zinx Black (default black liquid glass), Zinx Color (white canvas, vivid flat color), preservation of an existing system or PowerPoint template, a named external system, source-driven Chinese presentation storytelling, speaker scripts, and strict rendered deck QA."
 ---
 
 # ZinxDesign
 
-Interface quality skill for web pages, app UI, dashboards, presentation decks, and product surfaces. Unless the user explicitly specifies another visual system, default to **ZinxDesign: liquid-glass pixel-particle style**.
+ZinxDesign is the user's cross-medium design workflow for logos, product icons, web, apps, posters, dashboards and presentations. It contains two independently maintained surface style families and a [logo and product-icon guide with shared standards and selectable styles](references/logo-product-icons.md). The user selected **Zinx Black as the default on 2026-10-30**. Numbers identify revisions within a family.
 
-The order is fixed:
+Use ZinxDesign to establish the direction for a standalone poster or key visual. Use `coverpro` for a social-media post's cover or thumbnail, carrying any approved visual direction into the platform format.
 
-1. **Anti-AI taste first**: shape, audit, and improve the interface so it stops looking generic, template-like, or AI-made.
-2. **Effects second**: add GSAP/web motion only after layout, typography, color, hierarchy, responsiveness, and UX copy are coherent.
+## Select the Style and Authority
 
-Do not use motion to hide weak design. If the static page still feels generic, fix the design before adding effects.
+1. Preserve a supplied brand, approved reference, existing project style or PowerPoint template unless the user asks to replace it. Keep `Preserve and polish` and `External system` routes available.
+2. Follow the user's explicit style choice. Resolve both current names and their established aliases in the table below.
+3. For a new Zinx page, interface, poster or presentation with no stronger visual authority, use **Zinx Black**. Bare `Zinx 风格`, `Zinx style`, `$zinxdesign` and `strict Zinx` select Black for these surfaces.
+4. For logos and product/app icons, load the identity guide and derive the visual concept from the product's core object, action or distinctive experience before choosing its rendering style. Choose among **flat character, soft-volume character and graphic wit**. Use approved project references to establish the visual language. Reuse a specific character when the current brief or an approved brand calls for it. Distinguish approved identity from existing drafts and rejected candidates. Select shape, rendering and lockup separately; use shared standards for product relevance, simplicity, personality, memorability and small-size recognition. Choose a route from the current brief or present a bounded comparison for open exploration. Black/Color governs the surrounding application surface; identity assets retain their own palette, material and geometry.
+5. Establish hierarchy and reading or action order first. Apply the selected surface family to that composition and adapt the result to the medium. Both families support web, apps, posters and editable PPTX.
 
-For default work, read `references/zinx-style.md` after inspecting the project. That reference defines ZinxDesign as a reusable liquid-glass pixel-particle interface system for web and app UI, including anti-AI copy rules and the low-key ZINX/ZX signature rule.
+| Style family | Invocation and aliases | Visual authority |
+| --- | --- | --- |
+| **Zinx Black · 黑色液态玻璃** — default | `Zinx Black` (also `Zinx Blank`), `黑玻璃`, `黑色液态玻璃`, `Black Liquid Glass`, legacy `black-liquid-glass` | [Black guide](references/templates/black-liquid-glass.md) and [current example](assets/templates/black-liquid-glass/current.html); the archived optical kit supports reproduction |
+| **Zinx Color · 白底明彩** — explicit option | `Zinx Color`, `白底明彩`, `明彩`, `原来的明彩Zinx` | [Color guide](references/zinx-style.md), [reading example](assets/color-reading.html) and [interactive task example](assets/color-workflow.html). For an explicit request for 明彩液态玻璃, rounded jigsaw, or a project pinned to those treatments, consult the [1.x material recipe](references/zinx-color-1x.md). |
 
-This public skill is brand-neutral. It does not contain private company templates, client-specific visual systems, proprietary organization details, or project-specific brand rules. If the user supplies a separate brand guide, use that guide and treat ZinxDesign as an execution discipline rather than an overriding identity.
+[Style registry](assets/style-registry.json) records the family IDs, versions, aliases and portable asset paths. Existing file paths remain stable for installed callers. Color `2.0.0` establishes white-ground flat color. Black `1.1.0` shares the composition and geometry rules below and retains its `1.0.0` optical kit for reproduction. An existing project keeps its recorded version until a revision is requested.
 
-## Required Workflow
+- **Strict Zinx**: satisfy the shared design fundamentals and the identifying traits of the selected family. Choose the appropriate composition and components for the actual brief.
+- **Preserve and polish**: improve within the approved system and scope.
+- **External system**: use the named brand/design system, with ZinxDesign's content, evidence and QA discipline.
 
-### 1. Understand the Surface
+Execution order:
 
-Inspect the actual project before changing UI. Read the relevant page/component, CSS/tokens/theme, and any existing README or design context.
+`inspect and route → lock content and scope → settle presentation copy when applicable → resolve visual direction → build static experience → add motion → verify rendered output`
 
-Classify the surface:
+## Arrow Policy — 常规设计禁用箭头
 
-- **Brand**: landing page, marketing site, portfolio, campaign, editorial page. Design is the product.
-- **Product**: dashboard, app shell, tool, admin UI, form, settings, onboarding. Design serves the workflow.
-- **App UI**: mobile app, desktop app, native-feeling prototype, SwiftUI/AppKit/UIKit-inspired screen, or product flow. Design must serve repeated use, state clarity, and tap/click ergonomics.
-- **Presentation**: short-video deck, slide-like story, explainer, keynote, or recording surface. Design must carry one beat per screen and make the spoken argument visible.
+Apply this rule across all routes and named templates, including Black Liquid Glass:
 
-If the project already has `PRODUCT.md`, `DESIGN.md`, or `.impeccable/`, read it before design work.
+- **Keep ordinary designs arrow-free.** Remove decorative arrows from buttons, links, CTAs, card corners, list markers and section transitions. This includes arrow glyphs, SVG/CSS icons, chevrons and animated arrows; opening a link or suggesting a click alone does not justify one.
+- **Retain an arrow only when its direction or target is essential to understanding the content or completing the interaction**, such as a necessary diagram connection or an annotation pointing to a specific object. Each retained arrow must communicate that concrete relationship.
+- Preserve approved identity marks and their recognizable symbolic features as brand assets; ordinary surrounding buttons and links continue to follow this policy.
+- After removal, close the reserved space and preserve labels, hit areas, focus states and behavior. During rendered QA, inspect default, hover and active states and remove every arrow without the essential role above. Reused templates and examples inherit this rule.
 
-For substantial UI work, use the bundled Impeccable context loader when useful. Resolve this path relative to the directory containing this `SKILL.md`:
+## Shared Zinx Principles
 
-```bash
-node <zinxdesign-skill-dir>/vendor/impeccable/scripts/context.mjs
-```
+1. **Make the content work first.** Name the viewer's question or task, choose one focal point for each scene, and arrange the supporting evidence and next action in reading order. Use real titles, copy, images and states. At actual size check the composition's balance, type hierarchy, line lengths, contrast and whitespace before adding material, color accents or motion. When a treatment competes with the main point, change its area, placement or intensity and give the content enough space.
+2. **让排版承担分隔。** Black 和 Color 都用共用对齐线、标题级差、组内与组间的距离组织导航、章节、普通列表和页脚。段落和目录可以直接落在画布上。需要把一组内容一起阅读、比较或操作时，再加一个色面或容器。装饰性通栏细线、逐行发丝线、标题旁短线都从常规版式移除。线条用于明确的信息或交互，如刻度、连线、输入边界、链接下划线与键盘焦点。
+3. **主要形面用明显的大圆角。** 两种风格的主要面板、卡片和图片容器，外露转角随形面尺度舒展，留足内边距。小控件按触控、标签和尺寸选择合适曲率。原始证据图、客户标识及指定模板保留其裁切与几何。通过素材本身、自然留白或无框排版也可形成完整构图。
+4. **Let each family express the composition.** Black uses a dark canvas and clear liquid glass where its depth supports a focal panel, with a sharp center and localized optical rim. An optical highlight belongs to the glass silhouette. Color starts from white, opaque vivid color areas and modern weighted titles. Across a Color work, prefer at least three distinct hues with clear roles. Choose card count, color area, columns and type scale for the content.
+5. **Preserve evidence and restraint.** Show the actual subject, avoid decorative grids, ambient particles, comic frames, heavy offset shadows and filler badges. Use the arrow policy above. Keep signs, raw evidence and functional controls readable in their intended context.
 
-If a target file or route is clear:
+For organization-specific work, apply the project’s approved palette and verified logo after selecting the surface family.
 
-```bash
-node <zinxdesign-skill-dir>/vendor/impeccable/scripts/context.mjs --target <path>
-```
+Follow higher-priority requirements and record meaningful design deviations in the handoff. Rendered QA verifies implementation; user feedback determines visual acceptance.
 
-If there is no useful product/design context and the design decision is high-impact, ask the minimum 2-3 questions needed. For small tactical edits, infer conservatively from the code.
+## 1. Inspect and Route
 
-### 2. Apply Design Discipline
+Read the target page or component, CSS/tokens/theme, technical stack, and existing design context before changing UI. Read `PRODUCT.md`, `DESIGN.md`, or `.impeccable/` when present.
 
-Load deeper guidance from `vendor/impeccable/reference/` when the task maps to one of these intents:
+Classify the surface as brand, product, app UI, or presentation, then use this route table:
 
-- `craft`: shape then build a frontend feature end-to-end
-- `shape`: plan UX/UI before coding
-- `audit`: technical quality checks, accessibility, performance, responsive behavior
-- `critique`: UX review, hierarchy, clarity, emotional resonance
-- `polish`: final pass before shipping
-- `bolder`: make bland design more distinctive
-- `quieter`: tone down noisy design
-- `distill`: strip to essence
-- `harden`: error states, i18n, edge cases, text overflow
-- `onboard`: first-run flows, empty states, activation
-- `colorize`: strategic color
-- `typeset`: typography hierarchy and font choices
-- `layout`: spacing, rhythm, visual hierarchy
-- `clarify`: UX copy, labels, error messages
-- `adapt`: device and responsive adaptation
-- `optimize`: UI performance
-- `animate`: purposeful motion
+| Task | Initial route |
+| --- | --- |
+| Logo, brand mark, product/app icon, favicon, or identity family | Load `references/logo-product-icons.md`, establish the product-specific concept and current identity authority, then choose a style route and view its linked references; add a Black/Color reference only when designing its receiving surface. Functional UI icons follow the existing interface system |
+| New/bare Zinx request, Zinx Black, 黑色液态玻璃, or an approved Black project | Load `references/templates/black-liquid-glass.md`; apply its current material standard and consult the archived assets for layout and historical reproduction |
+| Zinx Color, 明彩, or an approved Color project | Load `references/zinx-style.md`. Choose the layout from the reading or interaction task. For an explicit legacy material or approved 1.x project, follow `references/zinx-color-1x.md` and the existing project. |
+| Reader-facing guide, product explainer, or selection guide | Identify the question the reader should be able to answer. For Apple-inspired page layout, or when a reading or comparison problem would benefit from it, consult the optional [Apple web layout reference](references/apple-web-layout.md). Apply its composition within the selected visual family or supplied brand. |
+| Small edit inside an established system | Preserve and polish within scope. Use the entrypoint and any layout reference explicitly requested for this edit. |
+| Explicitly strict Zinx surface | Resolve Black/Color above, then apply the shared fundamentals and the identifying traits of that family |
+| Native editable PPT/PPTX or PowerPoint template | Load `references/pptx/production.md`; add `references/presentation-storytelling.md` when the deck is source-driven |
+| Source-driven presentation | Load `references/presentation-storytelling.md`, then `references/presentation-copy-patterns.md` when writing page copy |
+| Brand landing page, marketing site, or portfolio | Load `references/brand-page-qa.md` when hero, navigation, CTA, or release QA is in scope |
+| Interactive map, unlock flow, or keynote modal | Load `references/cinematic-presentation.md` |
+| Supporting text, typography or interface copy | Load `references/auxiliary-text.md` and preserve the selected geometry |
+| Palette selection or extension | Black: start with its template tokens and semantic accents. Color: load `references/color-system.md` and its palette helpers. Verify text against the actual receiving surface in both families |
+| Glass or interaction implementation | Black: use the current transparent surface and thin rim described in the Black reference. Use `assets/templates/black-liquid-glass/glass.js` for historical reproduction or as a source of rim optics. Color: see `assets/color-workflow.html` for ordinary interaction. Explicit legacy glass or jigsaw requests use `references/zinx-color-1x.md` and `assets/flat-pixel-glass.html` |
+| GSAP or substantial motion | Load `references/gsap-motion.md` after the static pass |
 
-Always also load the register reference:
+Load at most two references initially. For text-focused presentations, settle storytelling and page-copy structure before visual or client references. Search a specific reference section with `rg -n '^## |<keyword>' <reference>` when only one rule is needed.
 
-- Brand surfaces: `vendor/impeccable/reference/brand.md`
-- Product surfaces: `vendor/impeccable/reference/product.md`
-
-Use `vendor/impeccable/SKILL.md` as the bundled upstream reference for Impeccable-style design discipline. `zinxdesign` is the user-facing skill name.
-
-For cinematic presentation prototypes, interactive map/card demos, galaxy/particle backgrounds, or keynote-style modal slides, also load `references/cinematic-presentation.md`.
-
-For default frontend/app/presentation work, Zinx style pages, product UI, app UI, short-video presentation decks, self-media explainers, pixel/Famicom interfaces, anti-AI copy, or “Taste is all you need” style surfaces, load `references/zinx-style.md`.
-
-Only skip the default Zinx reference when the user explicitly requests another style, an existing product design system, a named brand system, or a different local style reference.
-
-### 3. Refuse Generic AI Frontend Patterns
-
-Treat these as defects, not taste preferences:
-
-- Inter/system/Arial/Roboto everywhere without a reason
-- purple-blue gradients as the default identity
-- cream/sand/beige body backgrounds as the default "warm" look
-- cards inside cards
-- endless identical icon-card grids
-- big rounded square icon above every heading
-- tiny uppercase tracked eyebrow above every section
-- numbered section markers as generic scaffolding
-- gradient text
-- decorative CSS grid or stripe backgrounds
-- straight glowing connector lines that run through cards, nodes, or timelines; they read as generic AI workflow decoration unless the line is a necessary data visualization
-- full-width glowing or semi-transparent horizontal divider lines across hero, cover, or dark presentation stages; they read as generic AI atmosphere, especially when they cut through particle fields
-- coarse straight horizontal rule dividers between header/content/footer, title/body, or card subsections; prefer spacing, glass/material changes, grouped surfaces, or small status tokens instead
-- side-stripe borders on cards/callouts
-- hero metric templates
-- gray text on colored backgrounds
-- excessive card/input radii, especially 24px+
-- border plus large soft shadow on the same card/button
-- sketchy/doodle SVG fallback illustrations
-- text overflow on mobile/tablet
-
-If one appears, rewrite the structure or visual system instead of decorating around it.
-
-### 4. Build the Static Experience First
-
-Before animation, make the non-animated UI strong:
-
-- clear information hierarchy
-- balanced visual weight across the viewport: no lopsided empty zones, no over-dense clusters, and no single component accidentally dominating unless it is the deliberate focal point
-- avoid large unused blank regions that make the page feel unfinished or top/bottom heavy; redistribute content with spacing, grouping, scale, or secondary material surfaces before accepting the layout
-- avoid unexplained blank holes in the optical center of the viewport; whitespace should primarily live in outer margins, group separation, or deliberate bottom breathing room, not between a title group and its primary content
-- do not overcorrect whitespace by pinning all content to the top; keep the title group and primary content as one visual block, with balanced top and bottom breathing room whenever the viewport allows it
-- readable type and sane line lengths
-- proportionate type scale: headings, labels, body copy, controls, and dense-card text should match their container size and reading distance
-- presentation headings should use title syntax / noun-based heading structure, not active subject-verb-object slogans, verb-object task commands, or full declarative sentences
-- color contrast that passes normal accessibility expectations
-- responsive layout with no overflow
-- useful empty, loading, error, disabled, and success states when relevant
-- UI controls that match expected platform patterns
-- no in-app explanatory text about how the UI is designed
-- restrained components for operational/product UI; stronger identity for brand pages
-
-For new work, choose a color strategy before picking colors:
-
-- **Restrained**: tinted neutrals + one accent
-- **Committed**: one saturated color carries much of the surface
-- **Full palette**: several named roles used deliberately
-- **Drenched**: the surface itself is the color
-
-### 5. Add the Zinx Signature Carefully
-
-When the surface is not governed by another brand, add a tiny `ZINX` or `ZX` mark in a hidden corner or quiet system location: bottom-right edge, metadata rail, footer chip, canvas corner, export mark, or an easter-egg-like HUD token.
-
-Rules:
-
-- Keep it small, low-contrast, and secondary to the user's product.
-- Do not place it where it reads as the client's official logo.
-- Omit it for white-label work, strict client brand systems, accessibility conflicts, legal/compliance screens, or when the user asks for no mark.
-- Prefer text or a simple pixel token. Do not invent a heavy logo lockup unless the user asks for brand assets.
-
-### 6. Add Effects Last
-
-Only after the UI is visually coherent, add motion/effects from `references/gsap-motion.md` and `vendor/impeccable/reference/animate.md`.
-
-For restrained but high-impact particle fields, luminous cards, and click-to-unlock presentation flows, use `references/cinematic-presentation.md` before coding the effect.
-
-Use GSAP for:
-
-- entrance sequences
-- timeline choreography
-- scroll-triggered storytelling
-- pinned or scrubbed sections
-- staggered reveals
-- page transitions
-- micro-interactions
-- technically richer effects when they serve the product or brand
-
-Motion requirements:
-
-- Prefer `transform` and `opacity` / `autoAlpha`.
-- Avoid animating layout properties like `top`, `left`, `width`, and `height`.
-- Use intentional easing. No bounce or elastic as default.
-- Provide `prefers-reduced-motion` behavior.
-- In React/SPA contexts, clean up animations with `gsap.context()` / `revert()` or equivalent.
-- Reveal animations must enhance visible content, not hide content until JS runs.
-
-### 7. Verify
-
-For any implemented frontend change, run the project if feasible and inspect it in a browser or screenshot. Check at least desktop and mobile widths when layout is touched.
-
-Visual balance verification is mandatory before handoff: inspect screenshots for balanced distribution, stable whitespace rhythm, appropriate focal hierarchy, and type sizes that feel proportional to the component, viewport, and presentation distance. Also inspect the optical center of the viewport; if a large unclaimed blank area sits between the title group and the primary content, move the content group upward/downward or redistribute whitespace to margins, group spacing, or bottom breathing room. If a page feels top-heavy, bottom-heavy, cramped, sparse, or typographically mismatched, revise layout and type before reporting completion.
-
-If useful, run the bundled detector over changed UI files:
+For substantial work, use the bundled Impeccable context loader when it provides useful project context:
 
 ```bash
-node <zinxdesign-skill-dir>/vendor/impeccable/scripts/detect.mjs --json <files>
+<zinxdesign-skill-dir>/vendor/impeccable/scripts/impeccable context [--target <path>]
 ```
 
-Use detector results as signals, not as a substitute for judgment.
+Load only the matching upstream section for creation, review, product/brand, responsiveness, or motion.
+
+## 2. Lock Content, Scope, and Authority
+
+For preserve-and-polish work, treat existing information architecture, design tokens, components, brand assets, approved copy, routes, navigation labels, form fields/order, analytics events, logos, and legal or consent text as authority. Change them only within the requested scope.
+
+Preserve the technical stack and distinguish generated, mocked, placeholder, implemented, and verified evidence. Use real company logos, metrics, testimonials, and production states only when supported by source material.
+
+For a source-driven presentation:
+
+1. Extract the source facts, chronology, artifacts, judgments, corrections, required cases, and unresolved statements.
+2. Set the requested voice: first person, third person, or neutral institutional.
+3. Choose one narrative spine and one dominant semantic structure per page.
+4. Prepare audience-ready page copy before layouts, diagrams, screenshots, generated images, or motion.
+5. Keep prompts, layout notes, local paths, private reminders, page-copy records, and production status outside the visible page.
+
+Use this priority:
+
+`事实准确 → 叙事清楚 → 可以直接讲 → 页面可以扫读 → 修辞与装饰`
+
+The two presentation references contain the detailed page patterns, evidence rules, copy checks, and full-deck QA. Keep that detail out of the default context for unrelated UI work.
+
+For native PowerPoint work, `references/pptx/production.md` owns the editable-object workflow, template and partial-scope preservation, slide recipes, source figures, speaker-script alignment, rendering loop, and strict audit. Its routed PPTX references inherit this entrypoint and the selected Black/Color reference. Supplied templates and approved systems retain priority; new unbranded decks use Black. Preserve the current rounded-geometry hierarchy and reject decorative single-edge colored borders across native slides as well as web surfaces.
+
+## 3. Resolve the Visual Direction
+
+For logo and product/app-icon work, use the identity reference's mark-sized concept workflow and acceptance criteria. For page, interface and presentation work, use the surface workflow below.
+
+For explicit Zinx work, the accepted identity provides design authority. Develop scene-specific layouts, open color combinations and material treatments autonomously within its anchors. Start with real content and the intended reading path. Consult a family example when it solves a similar problem; choose the arrangement and material strength appropriate to this work. Seek a new overall direction when the user requests one or the actual brief requires it.
+
+Use a reference-first concept gate for a new surface, substantial redesign, or another high-impact visual change without an approved design authority:
+
+1. Complete the content and copy lock first.
+2. Use `$imagegen` to create one or a small set of full-surface concepts at the intended viewport.
+3. Show the concepts and wait for explicit user selection.
+4. Treat the selected concept as authority for composition, material, palette, typography character, imagery, and icon direction. Preserve real copy, metrics, logos, product states, and functionality.
+5. Use `$product-design:image-to-code` for web work when available, then compare the implementation with the selected concept at the same viewport.
+
+Proceed from existing authority for a supplied or selected screenshot, mockup, Figma frame, established design system, explicit direct-implementation request, or small tactical edit. Preserve-and-polish work requires user authorization before a competing full-page concept.
+
+## 4. Build the Static Experience
+
+Establish hierarchy, optical balance, whitespace rhythm, readable line length, proportional type, contrast, responsive overflow, expected controls, and relevant empty/loading/error/disabled/success states before motion.
+
+Use the smallest visual that expresses the actual relationship: timeline for sequence, flow or swimlane for handoff, comparison for tradeoffs, hierarchy for ownership, loop for iteration, and a real screenshot for product evidence. Generated imagery provides explanation or atmosphere and carries no authority for product facts.
+
+For native PPT/PPTX and browser-presentation or HTML display pages, use this supporting-image priority: user-supplied and source-native evidence assets → verified official or traceable external assets → the current built-in `$imagegen` capability for custom conceptual, explanatory, process, object, or atmosphere visuals. When the first two sources do not provide suitable imagery and an image would improve clarity, call `$imagegen` by default. Keep generated assets in a content-support role; use real data figures, product screenshots, official documents, logos, real people, and event evidence for factual proof.
+
+Treat these as structural defects:
+
+- arbitrary card fragmentation, redundant nested shells, repetitive icon-card grids and hero-metric templates; purposeful multi-card grouping is encouraged
+- unmotivated default fonts, purple-blue gradients, beige identity, gradient text, decorative grids, and ambient glow
+- decorative category rails, thick comic frames, heavy black offset shadows, and border-plus-large-shadow cards
+- inaccessible contrast, gray text on color, excessive pills, arbitrary radii, and narrow-screen overflow
+- white-on-white nested panels that erase material hierarchy, or thick crystal/voxel objects used as a substitute for a planar liquid-glass interface
+
+Rewrite the structure or visual system when these defects appear.
+
+## 5. Add Motion
+
+Add effects after the static design passes. Use transform and opacity, intentional easing, lifecycle cleanup, content-visible fallbacks, and reduced-motion support. Motion communicates state, path, conflict, or completion and stays quiet during ordinary use.
+
+## 6. Verify at the Delivery Boundary
+
+Run the project when feasible and inspect rendered output. Use surface-specific evidence:
+
+| Surface | Minimum visual evidence |
+| --- | --- |
+| Logo/product icon | Color and monochrome marks on light/dark surfaces, actual-size small-icon strip, and the requested receiving surface; use the identity reference's criteria |
+| Brand | hero/default, one dense section, CTA or form state at desktop and narrow widths |
+| Reading or comparison page | At desktop and phone widths, inspect an actual lead-in with its figure. Check whether a newcomer can locate the deciding difference using the diagram or table alone, and whether the text uses its intended column. |
+| Product/app | default, one dense state, and relevant empty/loading/error/selected/success states at desktop and narrow widths |
+| Browser presentation | every final page at the intended delivery viewport; for general browser delivery also check 1366×768, 1440×900, and 1920×1080 |
+| Native PPT/PPTX | every final slide rendered at talk scale plus the full thumbnail sequence; verify the cover, densest slide, sparsest slide, every source figure and portrait, and closing slide |
+| Motion | initial, active/transition, completion, and reduced-motion behavior |
+
+Inspect the first focal point, the reading path with color or optics subdued, the gap within and between groups, and the silhouette and padding of major rounded surfaces. Check longest real copy, text fit, image cropping, evidence legibility, and interaction states. In reflowable interfaces include narrow widths and 200% zoom. If a decorative rule is doing all the grouping, repair the spacing, alignment or text hierarchy. Final presentation pages remain complete in one viewport without internal card scrolling or hidden continuation unless requested.
+
+Run the detector over relevant changed UI files when useful:
+
+```bash
+<zinxdesign-skill-dir>/vendor/impeccable/scripts/impeccable detect --json <files>
+```
+
+For Color, follow the [reading checks](references/zinx-style.md#reading-checks); for Black review the [dark material and editorial checks](references/templates/black-liquid-glass.md). On either family’s strict web surface pass the relevant style-bearing files together. Static checks cover detectable implementation and copy issues. Check the actual hierarchy, large-radius silhouette, color roles and legibility in the render.
+
+```bash
+python3 <zinxdesign-skill-dir>/scripts/zinx_validate.py --strict --json <style-bearing-files>
+```
+
+Use `--presentation` for presentation surfaces, `--company` for client-branded work, `--report-copy --voice <auto|first|third|neutral>` for source-to-presentation copy, and `--external-copy` for distribution-ready pages. Add `--legacy-color-glass` only when verifying the historical Color glass recipe. Verify framework components in the browser as well as their compiled styles.
+
+For native `.pptx` files, run the strict native audit after the final repair pass:
+
+```bash
+python3 <zinxdesign-skill-dir>/scripts/pptx_audit.py path/to/deck.pptx --script path/to/script.docx --render --strict
+```
+
+Omit `--script` when no speaker script is required. Record a template or partial-scope exception explicitly and use the audit's narrow override flags only for that verified exception.
+
+Fix validator errors before handoff. Review warnings with the rendered result; warnings identify candidates and do not replace judgment.
 
 ## Output Standard
 
-The result should feel intentionally designed before it feels animated. A good `zinxdesign` result should not make someone immediately say "AI made that."
+The result should feel intentionally designed before it feels animated, preserve its real authority, and remain understandable at the actual delivery boundary.

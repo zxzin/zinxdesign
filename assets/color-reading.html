@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周六修理铺 · 到场指南 | Zinx Color 排版样例</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #2446f5;
+      --orange: #ff7838;
+      --lemon: #eff44a;
+      --ink: #171925;
+      --secondary: #484a54;
+      --paper: #fff;
+      font: 100%/1.75 "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    h1, h2, p, dl, dd { margin: 0; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible { outline: .18rem solid currentColor; outline-offset: .18rem; }
+    .page { width: min(70rem, 100% - clamp(32px, 8vw, 96px)); margin-inline: auto; }
+
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .25rem 1rem;
+      padding-block: clamp(.65rem, 1.5vw, 1.35rem);
+    }
+    .name { font-size: 1.2rem; font-weight: 750; }
+    .masthead nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+    .masthead a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .masthead a:hover, .masthead a:focus-visible { color: var(--blue); }
+
+    .summary { display: flex; flex-wrap: wrap; gap: clamp(.65rem, 1.25vw, 1rem); }
+    .lead, .visit {
+      min-inline-size: 0;
+      border-radius: clamp(1.75rem, 4vw, 3.25rem);
+      overflow-wrap: anywhere;
+    }
+    .lead {
+      flex: 2.25 1 30rem;
+      display: grid;
+      align-content: space-between;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      padding: clamp(22px, 4.3vw, 60px);
+      color: white;
+      background: var(--blue);
+    }
+    h1 {
+      font-size: clamp(2.75rem, 5.5vw, 5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+    h1 span, h2 span { display: inline-block; max-inline-size: 100%; }
+    .lead p { max-width: 27em; font-size: 1.125rem; line-height: 1.7; }
+
+    .visit {
+      flex: 1 1 17rem;
+      display: grid;
+      align-content: center;
+      justify-items: start;
+      gap: 1.15rem;
+      padding: clamp(22px, 2.9vw, 40px);
+      background: var(--orange);
+    }
+    .visit dl { display: grid; gap: .75rem; justify-self: stretch; }
+    .visit dt { font-size: .875rem; font-weight: 550; }
+    .visit dd { font-size: 1.07rem; font-weight: 600; line-height: 1.55; }
+    .hours {
+      display: inline-block;
+      max-inline-size: 100%;
+      font: 700 clamp(1.2rem, 2.2vw, 2rem)/1.18 system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.045em;
+    }
+    .visit a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: .45rem 1.1rem;
+      border-radius: 1rem;
+      background: var(--lemon);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .visit a:hover, .visit a:focus-visible { text-decoration: underline; }
+
+    article {
+      margin-block: clamp(2.6rem, 5.5vw, 5rem);
+      font-size: 1.125rem;
+      line-height: 1.82;
+      overflow-wrap: anywhere;
+    }
+    article section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .8rem clamp(2rem, 6vw, 5.5rem);
+    }
+    article section + section { margin-top: clamp(2.75rem, 4.5vw, 4rem); }
+    article h2 { flex: 1 1 16rem; min-inline-size: 0; font-size: clamp(1.45rem, 2.2vw, 2rem); line-height: 1.35; text-wrap: balance; }
+    .copy { flex: 1.85 1 30rem; min-inline-size: 0; max-inline-size: 38em; }
+    .copy p + p { margin-top: .8rem; }
+    .items { display: grid; gap: 1rem; margin-top: 1.25rem; }
+    .items > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.25rem; }
+    .items dt { flex: 0 0 5em; font-weight: 650; }
+    .items dd { flex: 1 1 16em; min-inline-size: 0; text-wrap: pretty; }
+    :target { scroll-margin-block: 1rem; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding-block: 1rem 2rem;
+      gap: .25rem 1rem;
+      color: var(--secondary);
+      font-size: .875rem;
+    }
+    @media (max-width: 55rem) {
+      article { max-inline-size: 38em; margin-inline: auto; }
+    }
+    @media (max-width: 48rem) {
+      .visit dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75em), 1fr)); gap: .75rem 1rem; }
+      .visit dd span { display: inline-block; max-inline-size: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page masthead">
+    <span class="name">周六修理铺</span>
+    <nav aria-label="页内导航"><a href="#items">可修物品</a><a href="#prepare">出门前</a></nav>
+  </header>
+  <main class="page">
+    <div class="summary">
+      <div class="lead">
+        <h1><span>带一件</span><span>旧物来修</span></h1>
+        <p>台灯不亮了，或是背包的拉链卡住了？周六带来社区工坊，和志愿者一起找出问题、动手修理。</p>
+      </div>
+      <aside class="visit" aria-label="到场信息">
+        <dl>
+          <div><dt>开放时间</dt><dd>周六 <span class="hours"><time>14:00</time>–<time>17:00</time></span></dd></div>
+          <div><dt>地点</dt><dd><span>社区工坊一楼</span> <span>· 长桌区</span></dd></div>
+        </dl>
+        <a href="#arrival">查看到场流程</a>
+      </aside>
+    </div>
+    <article aria-label="修理指南">
+      <section id="items">
+        <h2>哪些东西可以带来？</h2>
+        <div class="copy">
+          <p>选一件你愿意继续用、也方便带走的东西。先按下面的类型看看，哪些问题适合在现场一起处理。</p>
+          <dl class="items">
+            <div><dt>衣物和背包</dt><dd>开线的衣角、松脱的背带、卡住的拉链。脱落的扣子也请一起带来。</dd></div>
+            <div><dt>小型灯具</dt><dd>台灯、阅读灯和手电筒。请带上平时使用的电源线或充电器，方便排查。</dd></div>
+            <div><dt>桌面用品</dt><dd>松动的笔筒、相框或收纳盒。请收好掉下来的螺丝和其他小零件。</dd></div>
+          </dl>
+        </div>
+      </section>
+      <section id="prepare">
+        <h2><span>出门前，</span><span>记下故障</span><span>出现的那一刻</span></h2>
+        <div class="copy">
+          <p>有些问题只在特定情况下出现。比如台灯转到某个角度才熄灭，或拉链总是在同一处卡住。用手机拍下那一刻，到了现场就容易说清楚。</p>
+          <p>把物品、配件和零件装进同一个袋子。如果胶水还需要时间固化，或是缺一个配件，可以先把东西带回家，照着志愿者写下的办法继续修。</p>
+        </div>
+      </section>
+      <section id="arrival">
+        <h2>到场后先去长桌登记</h2>
+        <div class="copy">
+          <p>把物品放在登记桌上，告诉志愿者它平时怎么用、什么时候出了问题。志愿者会和你一起检查，再决定先试哪一步。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer class="page"><span>周六修理铺 · 到场指南</span><span lang="en">ZINX</span></footer>
+</body>
+</html>

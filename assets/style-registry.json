@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "defaultStyle": "zinx-black",
+  "selectedOn": "2026-10-30",
+  "selectionOrder": [
+    "explicit supplied or approved project authority",
+    "explicit family or established aliases",
+    "zinx-black for new unbranded Zinx work"
+  ],
+  "versionPolicy": "Independent family versions; retained project versions stay pinned until a revision is requested.",
+  "styles": [
+    {
+      "id": "zinx-black",
+      "name": "Zinx Black",
+      "chineseName": "黑色液态玻璃",
+      "version": "1.1.0",
+      "aliases": [
+        "黑玻璃",
+        "黑色液态玻璃",
+        "Black Liquid Glass",
+        "black-liquid-glass",
+        "Zinx Blank"
+      ],
+      "reference": "references/templates/black-liquid-glass.md",
+      "editorialReference": "references/templates/zinx-black-editorial.md",
+      "preview": "assets/templates/black-liquid-glass/current.html",
+      "tokens": "assets/templates/black-liquid-glass/tokens.json",
+      "optics": "assets/templates/black-liquid-glass/glass.js",
+      "legacyTemplateId": "black-liquid-glass",
+      "legacyPreview": "assets/templates/black-liquid-glass/preview.html",
+      "versionLineage": "1.1.0: use reference, editorialReference and preview for new work. legacyPreview, tokens and optics describe the archived 1.0.0 optical kit and historical examples."
+    },
+    {
+      "id": "zinx-color",
+      "name": "Zinx Color",
+      "chineseName": "白底明彩",
+      "version": "2.0.0",
+      "aliases": [
+        "白底明彩",
+        "明彩",
+        "明彩液态玻璃",
+        "原来的明彩Zinx"
+      ],
+      "reference": "references/zinx-style.md",
+      "preview": "assets/color-reading.html",
+      "materialPreview": "assets/flat-pixel-glass.html",
+      "palette": "assets/zinx-palettes.js",
+      "colorMixes": "assets/zinx-color-mixes.js",
+      "geometry": "assets/zinx-geometry.js",
+      "versionLineage": "2.0.0: use reference, preview, workflowPreview and palette for new flat work. materialPreview, geometry, colorMixes and legacyReference support expressly requested or pinned 1.x treatments.",
+      "legacyMaterialAliases": [
+        "明彩液态玻璃",
+        "明彩圆角拼图"
+      ],
+      "workflowPreview": "assets/color-workflow.html",
+      "legacyReference": "references/zinx-color-1x.md"
+    }
+  ]
+}

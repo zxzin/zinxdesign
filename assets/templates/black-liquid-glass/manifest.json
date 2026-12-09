@@ -1,0 +1,157 @@
+{
+  "name": "Zinx Black · 黑色液态玻璃",
+  "id": "black-liquid-glass",
+  "version": "1.0.0",
+  "registeredOn": "2026-10-22",
+  "authority": "AI风味指南 approved visual master 1.9.3",
+  "sourceTokensSha256": "b58328f321130965f1f5e32dfc2a7192eeca8e2b51c2b4ea2d64425162999909",
+  "sourceShaderSha256": "584f3202abf11129586f60dff0e05a2743372d80b80f02c3d11535d6a72b4f45",
+  "sourcePolicy": "The included examples document the optical and editorial layout lineage. Use the current project’s approved copy, claims and assets for new work.",
+  "referenceAssets": [
+    {
+      "path": "reference/overview.png",
+      "role": "approved-series-overview",
+      "sourceProject": "AI风味指南",
+      "sourceRelativePath": "制作基线/v1.9.3/预览/第一期_全组七图.png",
+      "sha256": "fa926975c2665cb172fe3dc1514a11508126ec0a80715e7bbcaa7a33fa41bac0",
+      "reuse": "Visual reference; column copy and identity belong to the source project"
+    },
+    {
+      "path": "reference/cover.png",
+      "role": "approved-cover",
+      "sourceProject": "AI风味指南",
+      "sourceRelativePath": "制作基线/v1.9.3/图片/01_封面.png",
+      "sha256": "a6a4fd62d63de82c1b6b58534184ed12c102be8c7138161a97ff0a4ce8f1cf9a",
+      "reuse": "Visual reference; column copy and identity belong to the source project"
+    },
+    {
+      "path": "reference/editorial.png",
+      "role": "approved-editorial",
+      "sourceProject": "AI风味指南",
+      "sourceRelativePath": "制作基线/v1.9.3/图片/02_创刊说明.png",
+      "sha256": "ed7beb0fa2ca045e7ffe31886a86b62d3c0b414b1d6afa4ac5b0a5faf627d3fc",
+      "reuse": "Visual reference; column copy and identity belong to the source project"
+    },
+    {
+      "path": "reference/element.png",
+      "role": "approved-annotated-example",
+      "sourceProject": "AI风味指南",
+      "sourceRelativePath": "制作基线/v1.9.3/图片/04_细线浅绿箭头.png",
+      "sha256": "2ca15f3c224bde5046e17416ff1d4faa1ff1f3f26ffa1ceda999cd7fba08a1d6",
+      "reuse": "Visual reference; column copy and identity belong to the source project"
+    },
+    {
+      "path": "reference/cover-artwork.png",
+      "role": "generated-concept-style-reference",
+      "sourceProject": "AI风味指南",
+      "sourceRelativePath": "封面主视觉_2026-10-13/AI调味罐_主视觉_v3.png",
+      "sha256": "9c7dd049583732c5b1727938bac7c3b9244e0c0704f81db4af483e6ded7389de",
+      "reuse": "Concept artwork style reference; evidence:false"
+    }
+  ],
+  "files": [
+    {
+      "path": "glass.js",
+      "sha256": "2cbe1239d77c2323ac18ea6fa93180609c5a1d9d1b70b2707543d3a4357a4ecf",
+      "bytes": 5602
+    },
+    {
+      "path": "preview.html",
+      "sha256": "6e40781d5ce397f82888d3d58a41252f5bd48db1be314f65f69529000bdc3ce7",
+      "bytes": 4607
+    },
+    {
+      "path": "reference/cover-artwork.png",
+      "sha256": "9c7dd049583732c5b1727938bac7c3b9244e0c0704f81db4af483e6ded7389de",
+      "bytes": 1231514
+    },
+    {
+      "path": "reference/cover.png",
+      "sha256": "a6a4fd62d63de82c1b6b58534184ed12c102be8c7138161a97ff0a4ce8f1cf9a",
+      "bytes": 489526
+    },
+    {
+      "path": "reference/editorial.png",
+      "sha256": "ed7beb0fa2ca045e7ffe31886a86b62d3c0b414b1d6afa4ac5b0a5faf627d3fc",
+      "bytes": 221891
+    },
+    {
+      "path": "reference/element.png",
+      "sha256": "2ca15f3c224bde5046e17416ff1d4faa1ff1f3f26ffa1ceda999cd7fba08a1d6",
+      "bytes": 197349
+    },
+    {
+      "path": "reference/overview.png",
+      "sha256": "fa926975c2665cb172fe3dc1514a11508126ec0a80715e7bbcaa7a33fa41bac0",
+      "bytes": 439608
+    },
+    {
+      "path": "template.css",
+      "sha256": "ad0c37c6147144e8f8f0e25f3d5388d08d613ed9a5777ad6ac720bb34a9b6803",
+      "bytes": 4962
+    },
+    {
+      "path": "tokens.json",
+      "sha256": "8f9e17cb04612db54f5ea948ceac987e4485a07804633b00800a675306902e43",
+      "bytes": 4325
+    }
+  ],
+  "validation": {
+    "skill": "quick_validate.py passed",
+    "opticalRegression": [
+      {
+        "name": "defaults",
+        "byteIdentical": true
+      },
+      {
+        "name": "panel",
+        "byteIdentical": true
+      },
+      {
+        "name": "cover",
+        "byteIdentical": true
+      },
+      {
+        "name": "refracted-backdrop",
+        "byteIdentical": true
+      }
+    ],
+    "browser": {
+      "desktop": {
+        "ready": "true",
+        "canvases": 2,
+        "imagesLoaded": true,
+        "sheets": [
+          {
+            "width": 432,
+            "height": 576
+          },
+          {
+            "width": 432,
+            "height": 576
+          }
+        ]
+      },
+      "phone": {
+        "overflow": false
+      },
+      "fonts": {
+        "fonts": [
+          {
+            "familyName": "Source Han Sans CN Bold",
+            "postScriptName": "SourceHanSansCN-Bold",
+            "isCustomFont": false,
+            "glyphCount": 4
+          }
+        ]
+      },
+      "errors": []
+    },
+    "visualReview": "Desktop and phone screenshots inspected; crisp Source Han Sans CN headings; approved black glass material preserved.",
+    "routingReview": "Named template works for a 1440px flowing page with its existing brand; no forced column identity, portrait size, or general jigsaw cards."
+  },
+  "styleId": "zinx-black",
+  "familyConfirmedOn": "2026-10-30",
+  "styleRegistry": "../../style-registry.json",
+  "editorialReference": "../../../references/templates/zinx-black-editorial.md"
+}

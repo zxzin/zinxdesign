@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 操作剧场 · 协作流程</title>
+<style>
+:root{--blue:#2446f5;--orange:#ff672b;--yellow:#eaf24b;--ink:#241b31;--quiet:#534b5f;font:100%/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}a,button{color:inherit;font:inherit}a{text-decoration-thickness:1px;text-underline-offset:.26em}button{cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}main{max-width:1100px;margin:auto;padding:0 clamp(16px,5vw,56px) 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px 8px}.name{font-size:1.12rem;font-weight:680}header a{padding:.35em .1em;font-size:.94rem}
+.hero{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(20px,4vw,58px);padding-block:clamp(26px,4.4vw,52px) clamp(36px,5.2vw,60px)}
+.title{flex:1 1 23rem;min-width:0}.title h1{font-size:clamp(2.85rem,6.8vw,5rem);line-height:1.12;letter-spacing:-.055em;font-weight:750}.title h1 span{display:block}.title h1 span:last-child{color:var(--blue)}.title p{font-size:1.04rem;margin-top:1.05rem;color:var(--quiet)}
+.figure{flex:1 1 22rem;min-width:0;margin:0;container-type:inline-size;background:var(--orange);border-radius:clamp(32px,4.3vw,52px);color:var(--ink);overflow:hidden}
+.graphic{position:relative;width:100%;aspect-ratio:1.72}.prompt{font-size:clamp(13px,3.85cqw,20px);font-weight:600;position:absolute;left:7%;top:11%;background:var(--ink);color:#fff;padding:1.7% 4.3%;border-radius:22px 22px 22px 5px;transform:rotate(-3deg)}
+.stack{position:absolute;left:40%;width:43%;height:51%;top:34%;transform:rotate(4deg)}
+.sheet{position:absolute;inset:0;border-radius:7.5% / 12%}
+.back{background:var(--blue);transform:translate(-15%,0) rotate(-15deg)}
+.middle{background:var(--yellow);transform:translate(-7%,2%) rotate(-8deg)}
+.front{background:#fff;display:grid;align-content:center;padding-inline:12%;gap:3%;transform:rotate(3deg)}
+.front div{font-size:clamp(11px,3.25cqw,19px);font-weight:620;line-height:1.5;display:flex;align-items:center;gap:.65em}.front div:before{content:"";width:.65em;height:.65em;border:1.5px solid var(--blue);border-radius:3px;flex:none}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.9fr) minmax(0, 2.85fr);
+  align-items: start;
+  gap: clamp(24px, 4.5vw, 56px);
+  scroll-margin: 1.5rem;
+}
+.stage-index { padding-block: .8rem; }
+.stage-index h2 {
+  margin: 0 0 1.05rem;
+  font-size: clamp(1.22rem, 2.25vw, 1.52rem);
+  font-weight: 680;
+  letter-spacing: -.025em;
+}
+.stages { display: grid; gap: .32rem; justify-items: start; }
+.stage {
+  display: inline-flex; align-items: center; gap: .75rem;
+  padding: 0 .35rem 0 0; min-height: 44px;
+  border: 0; border-radius: 12px; color: var(--quiet); background: transparent;
+  font-size: 1.04rem; font-weight: 500; text-align: start;
+}
+.ordinal {
+  display: inline-grid; place-items: center; min-width: 2.08rem; height: 1.83rem;
+  border-radius: .72rem; color: var(--quiet);
+  font: 500 .84rem/1 ui-monospace, "SFMono-Regular", monospace;
+  font-variant-numeric: tabular-nums;
+}
+.stage[aria-selected="true"] { color: var(--ink); font-weight: 700; }
+.stage[aria-selected="true"] .ordinal { background: var(--yellow); color: var(--ink); }
+.stage:focus-visible, .stage:hover { color: var(--blue); }
+.work-card {
+  display: grid; align-content: start; justify-items: start;
+  padding: clamp(23px, 3.2vw, 40px) clamp(24px, 3.6vw, 46px);
+  border-radius: clamp(30px, 4vw, 48px);
+  background: #f4f4f2;
+  overflow-wrap: anywhere;
+}
+.work-card h3 {
+  margin: 0; font-size: clamp(1.55rem, 3.2vw, 2.32rem);
+  font-weight: 700; letter-spacing: -.045em; line-height: 1.25;
+}
+.detail { margin: .65rem 0 0; max-inline-size: 32em; line-height: 1.8; }
+.result { display:flex; align-items:baseline; flex-wrap:wrap; gap:.18rem .85rem; margin: 1.25rem 0 0; }
+.result dt { color: var(--quiet); font-size: .9rem; }
+.result dd { margin: 0; font-weight: 650; }
+.next { margin-top:1rem; padding:.68rem 1.2rem; min-height:44px; border:0; border-radius:16px; font-weight:600; background:var(--blue); color:#fff; }
+.next:hover { background:#1836cb; }
+@media (max-width: 680px) {
+  .hero { gap: 19px; }
+  .figure { flex-basis:100%; }
+  .title h1 span { display:inline; }
+  .graphic { aspect-ratio:1.95; }
+  .title h1 { font-size:clamp(2.1rem,7.6vw,3rem); }
+  .lab { grid-template-columns: 1fr; gap:.7rem; }
+  .stage-index { padding:0; }
+  .stage-index h2 { margin-bottom:.35rem; }
+  .stages { display:flex; flex-wrap:wrap; gap:0 .85rem; }
+  .stage { gap:.25rem; }
+  .ordinal { min-width:1.75rem; }
+  .work-card { padding:1.4rem 1.35rem 1.55rem; }
+}
+@container (max-width: 14rem) {
+  .graphic { display: grid; aspect-ratio: auto; gap: 14px; padding: 16px 12px 20px; }
+  .prompt {
+    position: static; justify-self: start; padding: .35em .65em;
+    border-radius: 14px 14px 14px 4px; transform: none; text-wrap: balance;
+  }
+  .stack { position: relative; inset: auto; width: auto; height: auto; margin-inline: 6px 2px; transform: none; }
+  .sheet { border-radius: 12px; }
+  .back { transform: translate(-5px, 3px) rotate(-5deg); }
+  .middle { transform: translate(-2px, 1px) rotate(-2deg); }
+  .front { position: relative; gap: 2px; padding: 9px; transform: none; }
+}
+</style></head><body><main>
+<header><span class="name">AI 操作剧场</span><a href="#steps">体验任务</a></header>
+<section class="hero"><div class="title"><h1><span>把想法，</span><span>拼成作品。</span></h1><p>把一次对话，变成一场协作。</p></div>
+<figure class="figure" role="img" aria-label="一句“帮我筹备一场分享会”，拆解为定主题、排流程和发邀请三项任务。"><div class="graphic" aria-hidden="true"><div class="prompt">帮我筹备一场分享会</div><div class="stack"><i class="sheet back"></i><i class="sheet middle"></i><div class="sheet front"><div>定主题</div><div>排流程</div><div>发邀请</div></div></div></div></figure></section>
+
+<section class="lab" id="steps" aria-labelledby="workflow">
+  <div class="stage-index">
+    <h2 id="workflow">协作流程</h2>
+    <div class="stages" role="tablist" aria-labelledby="workflow">
+      <button class="stage" role="tab" id="stage-1" aria-controls="work" aria-selected="true"><span class="ordinal">01</span>探索</button>
+      <button class="stage" role="tab" id="stage-2" aria-controls="work" aria-selected="false" tabindex="-1"><span class="ordinal">02</span>协作</button>
+      <button class="stage" role="tab" id="stage-3" aria-controls="work" aria-selected="false" tabindex="-1"><span class="ordinal">03</span>呈现</button>
+    </div>
+  </div>
+  <article class="work-card" id="work" tabindex="0" role="tabpanel" aria-labelledby="stage-1">
+    <div aria-live="polite">
+      <h3>从一个问题开始</h3>
+      <p class="detail">把问题说清楚，给想法一个落点。先用一个窗口整理目标和需要的材料。</p>
+      <dl class="result"><dt>预期产出</dt><dd>清楚的问题</dd></dl>
+    </div>
+    <button class="next">看看如何协作</button>
+  </article>
+</section></main>
+<script>
+const stages=[
+ ['从一个问题开始','把问题说清楚，给想法一个落点。先用一个窗口整理目标和需要的材料。','清楚的问题','看看如何协作'],
+ ['把工作分给不同窗口','一个窗口整理主题，一个窗口安排流程，再用一个窗口拟好邀请。','可以分别推进的任务','看看如何呈现'],
+ ['把结果放在一起','把主题、流程和邀请稿排在一起，检查日期和表述，再整理成一份分享会方案。','一份分享会方案','回到探索']
+];
+
+const tabs = [...document.querySelectorAll('.stage')];
+const group = document.querySelector('.stages');
+const card = document.querySelector('#work');
+const next = card.querySelector('.next');
+const narrow = matchMedia('(max-width: 680px)');
+let current = 0;
+
+function setOrientation() {
+  group.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+}
+function show(index) {
+  current = index;
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === index));
+    tab.tabIndex = i === index ? 0 : -1;
+  });
+  card.setAttribute('aria-labelledby', tabs[index].id);
+  const [title, detail, result, label] = stages[index];
+  card.querySelector('h3').textContent = title;
+  card.querySelector('.detail').textContent = detail;
+  card.querySelector('dd').textContent = result;
+  next.textContent = label;
+}
+tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+group.addEventListener('keydown', event => {
+  const keys = narrow.matches ? ['ArrowLeft', 'ArrowRight'] : ['ArrowUp', 'ArrowDown'];
+  const last = tabs.length - 1;
+  let target;
+  if (event.key === keys[0]) target = (current + last) % tabs.length;
+  else if (event.key === keys[1]) target = (current + 1) % tabs.length;
+  else if (event.key === 'Home') target = 0;
+  else if (event.key === 'End') target = last;
+  else return;
+  event.preventDefault();
+  show(target);
+  tabs[target].focus();
+});
+next.addEventListener('click', () => show((current + 1) % tabs.length));
+setOrientation();
+narrow.addEventListener('change', setOrientation);
+</script></body></html>

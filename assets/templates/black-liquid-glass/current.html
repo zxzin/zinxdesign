@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN" data-zinx-style="zinx-black" data-zinx-version="1.1.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Zinx Black · 黑色液态玻璃</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #030303;
+      --ink: #f7f7f2;
+      --muted: #c7cdce;
+      --lime: #e5ff32;
+      --focus: #65d8f5;
+      --brand: #b89cff;
+      font-family: "Source Han Sans CN", "PingFang SC", system-ui, sans-serif;
+      background: var(--background);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .page {
+      width: min(100% - clamp(40px, 9vw, 144px), 1120px);
+      margin-inline: auto;
+      padding-block: clamp(22px, 3.5vw, 48px);
+    }
+    header, nav, .switch { display: flex; align-items: center; }
+    header { justify-content: space-between; gap: 20px; }
+    .wordmark {
+      color: var(--brand);
+      font: 900 clamp(22px, 3vw, 38px)/1 Arial, sans-serif;
+      letter-spacing: -.055em;
+    }
+    nav { flex-wrap: wrap; justify-content: end; gap: clamp(12px, 2vw, 28px); }
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--muted);
+      font-size: .9375rem;
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--ink); text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+      align-items: end;
+      gap: 24px;
+      margin-block: clamp(48px, 7vw, 96px) clamp(22px, 3.5vw, 46px);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(46px, 7.1vw, 96px);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+    h1 span { display: inline-block; color: var(--lime); }
+    .controls p { margin: 0 0 6px; line-height: 1.65; color: var(--muted); }
+    .switch { width: fit-content; min-height: 44px; gap: 11px; cursor: pointer; }
+    .switch input {
+      appearance: none;
+      display: grid;
+      align-items: center;
+      width: 43px;
+      height: 25px;
+      margin: 0;
+      padding: 4px;
+      border: 0;
+      border-radius: 99px;
+      background: #666;
+      cursor: pointer;
+    }
+    .switch input::before {
+      content: "";
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: white;
+    }
+    .switch input:checked { background: var(--lime); }
+    .switch input:checked::before { justify-self: end; background: #151600; }
+    figure { margin: 0; }
+    .stage { position: relative; isolation: isolate; }
+    .stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: clamp(32px, 6vw, 84px);
+    }
+    .glass {
+      position: absolute;
+      inset: 3% 5%;
+      border-radius: clamp(26px, 5vw, 68px);
+      pointer-events: none;
+    }
+    /* Both optical layers occupy the same perimeter. The centre stays transparent. */
+    .glass::before, .glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    .glass::before { border: 1px solid rgb(240 243 243 / 24%); }
+    @supports (mask-composite: exclude) {
+      .glass::after {
+        padding: 1px;
+        background: linear-gradient(116deg, transparent 1%, #f7f7f2 6%, transparent 12% 87%, #ccc 94%, transparent 99%);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+      }
+    }
+    main:has(.switch input:not(:checked)) .glass { display: none; }
+    figcaption { margin-top: 12px; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+    @media (max-width: 760px) {
+      .intro { grid-template-columns: 1fr; gap: 18px; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .glass::before { border-color: #9da3a5; }
+      .glass::after { display: none; }
+    }
+    @media (forced-colors: active) {
+      .switch input { appearance: auto; width: 24px; height: 24px; }
+      .switch input::before, .glass::after { display: none; }
+      .glass::before { border-color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <span class="wordmark" lang="en">ZINX</span>
+      <nav aria-label="版式参考">
+        <a href="../../../references/templates/zinx-black-editorial.md">真实配图</a>
+        <a href="preview.html">历史模板</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>黑色<span>液态玻璃</span></h1>
+        <div class="controls">
+          <p>开关玻璃，对照原图与边缘反光。</p>
+          <label class="switch">
+            <input type="checkbox" role="switch" aria-controls="glass-sample" checked>
+            显示玻璃
+          </label>
+        </div>
+      </div>
+      <figure>
+        <div class="stage">
+          <img src="reference/cover-artwork.png" width="1872" height="840" alt="黄绿色 AI 调味罐倾倒出一簇彩色小方块">
+          <div class="glass" id="glass-sample" aria-hidden="true"></div>
+        </div>
+        <figcaption>《AI 风味指南》首期封面概念图</figcaption>
+      </figure>
+    </main>
+  </div>
+</body>
+</html>
